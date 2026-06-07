@@ -1,0 +1,98 @@
+============================================================
+ONNX BENCHMARK REPORT
+============================================================
+
+Model file: ./models/C3456/model.onnx
+Model size: 0.096 MB
+Parameter count: 24449
+
+DATASET
+Samples: 5388
+
+PERFORMANCE
+Total runtime: 2.657 sec
+Average latency: 0.489 ms
+Throughput: 2028.22 img/sec
+
+MEMORY
+Memory delta: 0.21 MB
+
+CONFUSION MATRIX
+[[3087    0]
+ [   1 2300]]
+
+METRICS
+Accuracy: 0.9998
+Recall_signal: 1.0000
+Precision_signal: 0.9997
+F1-score: 0.9998
+ROC-AUC: 1.0000
+Best threshold (Youden J): 0.9137
+ - TPR: 1.0000
+ - FPR: 0.0000
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+       other       1.00      1.00      1.00      2301
+      signal       1.00      1.00      1.00      3087
+
+    accuracy                           1.00      5388
+   macro avg       1.00      1.00      1.00      5388
+weighted avg       1.00      1.00      1.00      5388
+
+
+MODEL STRUCTURE
+graph main_graph (
+  %input[FLOAT, 1x1x256x256]
+) initializers (
+  %features.0.weight[FLOAT, 8x1x3x3]
+  %features.0.bias[FLOAT, 8]
+  %features.3.weight[FLOAT, 16x8x3x3]
+  %features.3.bias[FLOAT, 16]
+  %features.6.weight[FLOAT, 32x16x3x3]
+  %features.6.bias[FLOAT, 32]
+  %features.9.weight[FLOAT, 64x32x3x3]
+  %features.9.bias[FLOAT, 64]
+  %classifier.1.weight[FLOAT, 1x64]
+  %classifier.1.bias[FLOAT, 1]
+) {
+  %/features/features.0/Conv_output_0 = Conv[dilations = [1, 1], group = 1, kernel_shape = [3, 3], pads = [1, 1, 1, 1], strides = [1, 1]](%input, %features.0.weight, %features.0.bias)
+  %/features/features.1/Relu_output_0 = Relu(%/features/features.0/Conv_output_0)
+  %/features/features.2/MaxPool_output_0 = MaxPool[kernel_shape = [2, 2], pads = [0, 0, 0, 0], strides = [2, 2]](%/features/features.1/Relu_output_0)
+  %/features/features.3/Conv_output_0 = Conv[dilations = [1, 1], group = 1, kernel_shape = [3, 3], pads = [1, 1, 1, 1], strides = [1, 1]](%/features/features.2/MaxPool_output_0, %features.3.weight, %features.3.bias)
+  %/features/features.4/Relu_output_0 = Relu(%/features/features.3/Conv_output_0)
+  %/features/features.5/MaxPool_output_0 = MaxPool[kernel_shape = [2, 2], pads = [0, 0, 0, 0], strides = [2, 2]](%/features/features.4/Relu_output_0)
+  %/features/features.6/Conv_output_0 = Conv[dilations = [1, 1], group = 1, kernel_shape = [3, 3], pads = [1, 1, 1, 1], strides = [1, 1]](%/features/features.5/MaxPool_output_0, %features.6.weight, %features.6.bias)
+  %/features/features.7/Relu_output_0 = Relu(%/features/features.6/Conv_output_0)
+  %/features/features.8/MaxPool_output_0 = MaxPool[kernel_shape = [2, 2], pads = [0, 0, 0, 0], strides = [2, 2]](%/features/features.7/Relu_output_0)
+  %/features/features.9/Conv_output_0 = Conv[dilations = [1, 1], group = 1, kernel_shape = [3, 3], pads = [1, 1, 1, 1], strides = [1, 1]](%/features/features.8/MaxPool_output_0, %features.9.weight, %features.9.bias)
+  %/features/features.10/Relu_output_0 = Relu(%/features/features.9/Conv_output_0)
+  %/features/features.11/GlobalAveragePool_output_0 = GlobalAveragePool(%/features/features.10/Relu_output_0)
+  %/classifier/classifier.0/Flatten_output_0 = Flatten[axis = 1](%/features/features.11/GlobalAveragePool_output_0)
+  %/classifier/classifier.1/Gemm_output_0 = Gemm[alpha = 1, beta = 1, transB = 1](%/classifier/classifier.0/Flatten_output_0, %classifier.1.weight, %classifier.1.bias)
+  %output = Sigmoid(%/classifier/classifier.1/Gemm_output_0)
+  return %output
+}
+
+INPUT TENSORS
+input  shape=[1, 1, 256, 256]  type=tensor(float)
+
+OUTPUT TENSORS
+output  shape=[1, 1]  type=tensor(float)
+
+SYSTEM INFORMATION
+----------------------------------------
+OS: Windows 10
+Platform: Windows-10-10.0.19045-SP0
+Python version: 3.12.10
+CPU: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+Physical cores: 6
+Logical cores: 12
+CPU freq (max): 2592.00 MHz
+Total RAM: 15.81 GB
+ONNX Runtime version: 1.23.2
+
+
+Execution providers: ['CPUExecutionProvider']
+Model SHA256: d8414a6b2dcf68920e4525846da6e39f49c167b94ab6ba2a1d89d883e9e5f0b0

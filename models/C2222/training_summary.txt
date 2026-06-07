@@ -1,0 +1,15 @@
+Training summary
+=================
+
+Epochs: 100
+Batch size: 32
+Learning rate: 0.001
+
+Final results
+-------------
+Best validation accuracy: 0.9998
+Best validation precision: 0.9991
+Best validation recall: 1.0000
+Best validation F1: 0.9995
+Final training loss: 0.0042
+Final validation loss: 0.0016
